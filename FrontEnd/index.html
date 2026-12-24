@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BangunSupply — Manajemen Supply &amp; Logistik Material Proyek</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-badge">PT KREATIVA INOVASI • SUPPLY TOKO BANGUNAN</span>
+        <h1>SupplyBangunan</h1>
+        <p class="brand-subtitle">Sistem Manajemen Order Supply &amp; Pengiriman Material Proyek Konstruksi</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <!-- Ringkasan Statistik -->
+    <section class="stats-grid" aria-label="Ringkasan Data Supply">
+      <article class="stat-card">
+        <span class="stat-label">Total Order Supply</span>
+        <strong class="stat-value" id="stat-total">0</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Diproses / Dikirim</span>
+        <strong class="stat-value" id="stat-active">0</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Sudah Terkirim</span>
+        <strong class="stat-value" id="stat-done">0</strong>
+      </article>
+      <article class="stat-card stat-card-accent">
+        <span class="stat-label">Total Nilai Supply</span>
+        <strong class="stat-value" id="stat-revenue">Rp 0</strong>
+      </article>
+    </section>
+
+    <!-- Status Loading & Notifikasi -->
+    <div id="status-banner" class="status-banner hidden" role="status" aria-live="polite">
+      <span class="spinner" aria-hidden="true"></span>
+      <span id="status-banner-text">Memproses data supply...</span>
+    </div>
+
+    <div id="toast-container" class="toast-container" aria-live="assertive"></div>
+
+    <div class="workspace-grid">
+      <!-- Form Input -->
+      <section class="panel form-panel" aria-labelledby="form-heading">
+        <div class="panel-header">
+          <h2 id="form-heading">Tambah Order Supply</h2>
+          <p class="panel-desc">Catat permintaan material dari kontraktor atau proyek untuk dijadwalkan pengirimannya.</p>
+        </div>
+
+        <form id="supply-form" novalidate>
+          <input type="hidden" id="supply-id" name="id" />
+
+          <div class="form-group">
+            <label for="contractor-name">Nama Kontraktor / Proyek <span class="required"></span></label>
+            <input
+              type="text"
+              id="contractor-name"
+              name="contractorName"
+              placeholder="Contoh: CV Karya Mandiri - Proyek Ruko Dago"
+              required
+            />
+            <span class="error-msg" id="error-contractorName"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="pic-email">Email PIC Proyek <span class="required"></span></label>
+            <input
+              type="email"
+              id="pic-email"
+              name="picEmail"
+              placeholder="contoh: logistik@karyamandiri.co.id"
+              autocomplete="email"
+              required
+            />
+            <span class="error-msg" id="error-picEmail"></span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="material-name">Material &amp; Spesifikasi <span class="required"></span></label>
+              <input
+                type="text"
+                id="material-name"
+                name="materialName"
+                placeholder="Contoh: Semen Tiga Roda 50kg"
+                required
+              />
+              <span class="error-msg" id="error-materialName"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="material-qty">Jumlah (Sak / Batang / m³) <span class="required"></span></label>
+              <input
+                type="number"
+                id="material-qty"
+                name="quantity"
+                placeholder="100"
+                min="1"
+                required
+              />
+              <span class="error-msg" id="error-quantity"></span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="material-category">Kategori Material <span class="required"></span></label>
+              <select id="material-category" name="category" required>
+                <option value="">-- Pilih Material --</option>
+                <option value="Semen & Perekat">Semen &amp; Perekat</option>
+                <option value="Besi & Baja">Besi &amp; Baja</option>
+                <option value="Pasir, Split & Bata">Pasir, Split &amp; Bata</option>
+                <option value="Kayu & Triplek">Kayu &amp; Triplek</option>
+                <option value="Cat & Finishing">Cat &amp; Finishing</option>
+              </select>
+              <span class="error-msg" id="error-category"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="fleet-type">Pengiriman <span class="required"></span></label>
+              <select id="fleet-type" name="fleetType" required>
+                <option value="">-- Pilih Angkutan --</option>
+                <option value="Pick-up Bak">Pick-up Bak</option>
+                <option value="Truk Engkel (CDE)">Truk Engkel (CDE)</option>
+                <option value="Truk Double (CDD)">Truk Double (CDD)</option>
+                <option value="Dump Truck">Dump Truck</option>
+              </select>
+              <span class="error-msg" id="error-fleetType"></span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="total-price">Total Nilai Supply (Rp) <span class="required"></span></label>
+              <input
+                type="number"
+                id="total-price"
+                name="totalPrice"
+                placeholder="6500000"
+                min="50000"
+                step="10000"
+                required
+              />
+              <span class="error-msg" id="error-totalPrice"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="supply-status">Status Supply <span class="required"></span></label>
+              <select id="supply-status" name="status" required>
+                <option value="Menunggu PO">Menunggu PO</option>
+                <option value="Siap Muat">Siap Muat</option>
+                <option value="Dalam Pengiriman">Dalam Pengiriman</option>
+                <option value="Terkirim">Terkirim</option>
+              </select>
+              <span class="error-msg" id="error-status"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="delivery-notes">Catatan Lokasi &amp; Bongkar Muat</label>
+            <textarea
+              id="delivery-notes"
+              name="notes"
+              rows="3"
+              placeholder="Contoh: Kirim pagi sebelum jam 09.00, akses jalan muat truk engkel."
+            ></textarea>
+            <span class="error-msg" id="error-notes"></span>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="submit-btn" class="btn btn-primary">
+              Simpan Order Supply
+            </button>
+            <button type="button" id="cancel-edit-btn" class="btn btn-secondary hidden">
+              Batal Edit
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Daftar Data Dinamis -->
+      <section class="panel list-panel" aria-labelledby="list-heading">
+        <div class="panel-header list-header">
+          <div>
+            <h2 id="list-heading">Daftar Pengiriman &amp; Supply Material</h2>
+            <p class="panel-desc">Data dikelola secara in-memory dan dirender aman via manipulasi DOM.</p>
+          </div>
+          <div class="filter-controls">
+            <input
+              type="search"
+              id="search-input"
+              placeholder="Cari proyek atau material..."
+              aria-label="Cari proyek atau material"
+            />
+            <select id="filter-status" aria-label="Filter status supply">
+              <option value="Semua">Semua Status</option>
+              <option value="Menunggu PO">Menunggu PO</option>
+              <option value="Siap Muat">Siap Muat</option>
+              <option value="Dalam Pengiriman">Dalam Pengiriman</option>
+              <option value="Terkirim">Terkirim</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="supply-list-container" class="supply-list">
+          <!-- Item akan dirender secara dinamis oleh render.js -->
+        </div>
+
+        <div id="empty-state" class="empty-state hidden">
+          <p class="empty-title">Belum ada order supply yang sesuai.</p>
+          <p class="empty-subtitle">Tambahkan order baru melalui formulir di samping atau ubah kata kunci pencarian.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">
+      <p>BangunSupply Prototype</p>
+    </div>
+  </footer>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

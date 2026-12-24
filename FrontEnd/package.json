@@ -1,0 +1,19 @@
+{
+  "name": "bangunsupply-material-tracker",
+  "version": "1.0.0",
+  "description": "Mini Project 1 Back End - Prototype aplikasi web interaktif manajemen supply & logistik material toko bangunan menggunakan HTML & Vanilla JS (ES Modules).",
+  "type": "module",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "keywords": [
+    "bncc",
+    "tpm",
+    "backend",
+    "es-modules",
+    "vanilla-js",
+    "supply-chain"
+  ],
+  "author": "[NAMA] - [KELAS]",
+  "license": "ISC"
+}

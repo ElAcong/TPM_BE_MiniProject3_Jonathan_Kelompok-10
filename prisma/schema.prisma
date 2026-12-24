@@ -1,0 +1,46 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int           @id @default(autoincrement())
+  name      String
+  email     String        @unique
+  password  String
+  orders    SupplyOrder[]
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+}
+
+model Category {
+  id          Int           @id @default(autoincrement())
+  name        String        @unique
+  description String?
+  orders      SupplyOrder[]
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+}
+
+model SupplyOrder {
+  id             Int      @id @default(autoincrement())
+  contractorName String
+  picEmail       String
+  materialName   String
+  quantity       Int
+  fleetType      String
+  totalPrice     Int
+  status         String   @default("Menunggu PO")
+  notes          String?  @db.Text
+  image          String?
+  categoryId     Int
+  category       Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  userId         Int
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
